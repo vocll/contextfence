@@ -1,33 +1,35 @@
 # ContextFence — Judge Installation & Verification Guide
 
 > **Tagline:** Test who can see what — and catch when it changes.  
-> **Distribution status:** `[!] Pending` — This guide documents the end-to-end verification sequence matching ContextFence's implemented resolvers and UI. Production external-sharing distribution (`111`) and external browser verification (`112`) depend on Forge CLI authentication (`002`), target test site provisioning (`003`), Teamwork Graph API validation (`030`), and production deployment (`108`).
+> **Distribution status:** `[x] Active (Production Sharing Enabled)` — Production app (`v2.0.0`, **Runs on Atlassian** eligible) deployed, Forge SQL (`v001_01`–`v001_08`) & Teamwork Graph (`curated:objects@2026-12-13`) verified live on `one-atlas-vsxu.atlassian.net`, and external judge install link validated.
 
 ---
 
 ## 1. Supported Products & Site Prerequisites
 
-- An Atlassian Cloud test or sandbox site running **Jira Cloud** and/or **Confluence Cloud** where **Teamwork Graph** search indexing is enabled.
+- An Atlassian Cloud test or sandbox site running **Jira Cloud** (`jira:globalPage` entry point) with **Teamwork Graph** enabled (`read:graph:document:external`) and connected search/external data sources (verified live with the **Atlassian Notion Connector**; Jira/Confluence connectors feeding Teamwork Graph follow the same model).
 - Administrative permissions on that test site:
   - **Site Administrator** access to install the Forge app onto the site.
-  - **Organization Administrator** access (where required by the target org) to review and approve Forge scopes and connector permissions.
+  - **Organization Administrator** access (where required by the target org) to review and approve Forge scopes and external connector permissions.
 - Recommended isolated testing setup: two separate Chrome/Edge browser profiles (`Browser Profile A` and `Browser Profile B`) so two real Atlassian accounts can execute checks independently without logging out between runs.
 
 ---
 
 ## 2. External Sharing Installation URL
 
-- **Production Judge Install Link:** `<PENDING_EXTERNAL_SHARING_LINK>`
-- **Availability:** Unavailable until production Forge deployment (`108`) and Forge External Sharing (`111`) are completed. Do not attempt to guess or construct an install URL manually.
+- **Production Judge Install Link:** [Install ContextFence for Jira](https://developer.atlassian.com/console/install/4193e5d4-1cbb-46f2-b12a-e6ed1e2dce0b?signature=AYABeIhjQu44y3m3xs0rPbPU804AAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBHpwEbAHden1pyrcufJLDxwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDNQClg7q8lM4USQEWwIBEIA7HgTko%2B7gP8F8UTA%2F9AE3TZOPBbGR6rskHkx4d7CAXX2WfJS08jiEMWg7HY6oLOiXecHBHX0ad1hsDXUAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE%2B5SfHep1Z7h6kHIu2033BAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMAl1qkCBfOzRbLfvQAgEQgDvYxsGCAtvktCj9UXRPJobqvx3pASfeQxc0YU2vHLCXsOdvu9S6raU%2BIOATrqVfG8GDGt3iP5GCA8UVWQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASB%2BI7Bob%2BdzF6Ly8URFrQMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwSJXqlfWys9DLnIAkCARCAOyH5lZn85HgZOPlwmhLT%2Bz18V0YlQxBWLxlmdKClDfpyD5EZF3WONStOFLyQ%2FlS1E5R57OD592uiiHqNAgAAAAAMAAAQAAAAAAAAAAAAAAAAAGiRElPG7chCNagT4IXD0y7%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJosffox4XEL225rcRjlZ%2FXgeTVPp30xALuFSq2hPn55jvFWr1Yn%2FyGPNHoi87LHGkKeMXpjH5zoBSWzpbi6Nx%2BOdo%3D&product=jira)
+- **App ID:** `ari:cloud:ecosystem::app/4193e5d4-1cbb-46f2-b12a-e6ed1e2dce0b`
+- **Privacy Policy:** [`docs/security-and-data-handling.md`](https://github.com/vocll/contextfence/blob/main/docs/security-and-data-handling.md)
+- **Support Contact:** [`https://github.com/vocll/contextfence/issues`](https://github.com/vocll/contextfence/issues)
 
 ---
 
 ## 3. Site-Admin Installation Steps
 
 1. Sign in as a **Site Administrator** for your target Atlassian Cloud sandbox/test site.
-2. Open `<PENDING_EXTERNAL_SHARING_LINK>` in your browser.
-3. Choose your target Atlassian Cloud site from the Forge consent screen.
-4. Confirm installation into the Jira/Confluence site context where ContextFence will be opened.
+2. Open the **Production Judge Install Link** above in your browser.
+3. Choose your target Atlassian Cloud Jira site from the Forge consent screen.
+4. Approve the requested scope (`Read documents via Teamwork Graph` / `read:graph:document:external`) and confirm installation into Jira (`ContextFence` appears under **Apps**).
 
 ---
 

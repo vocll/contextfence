@@ -4,13 +4,13 @@
 
 ContextFence is an Atlassian Forge Custom UI application built for **Codegeist 2026** that helps Atlassian site administrators, security reviewers, and QA leads verify Teamwork Graph discovery boundaries across real user accounts — and detect permission drift across test cycles without cross-user impersonation.
 
-> **Current Workspace Status:** All offline backend services, Forge SQL schema/migrations, domain/security tests, React Custom UI pages, accessibility/responsive checks, guarded seed validation, and documentation are implemented and verified locally. Live Forge CLI initialization (`manifest.yml`), Teamwork Graph live API probe verification, staging/production Forge deployment, external sharing links, and the demo video remain `[!] Pending` until Forge CLI login and target Atlassian Cloud sandbox credentials are connected.
+> **Current Workspace Status:** Deployed live to Atlassian Forge (`development`, `staging`, and `production` — all **Runs on Atlassian** eligible), verified end-to-end against Atlassian Teamwork Graph (`curated:objects@2026-12-13`) and Notion external connector ACL drift across two distinct real user accounts (`Kalithas S` Org Admin and `Restricted Reviewer` non-admin), with external judge sharing enabled on production. Public demo video (`113`–`114`) and Devpost submission (`115`–`117`) are next.
 
 ---
 
 ## Problem & Intended Users
 
-When organizations enable Atlassian search and Teamwork Graph across Jira and Confluence, accidental ACL over-sharing or stale search expectations are easy to miss until sensitive items surface unexpectedly.
+When organizations enable Atlassian search and Teamwork Graph across Jira, Confluence, and external connectors (such as Notion), accidental ACL over-sharing or stale search expectations are easy to miss until sensitive items surface unexpectedly.
 
 ContextFence is designed for:
 
@@ -53,11 +53,11 @@ ContextFence strictly distinguishes proven outcomes from ambiguous or degraded t
 ## Prerequisites & Organization-Admin Requirements
 
 - **Local Development:** Node.js `^20.19.0 || ^22.12.0 || >=24.0.0` (see [`frontend/package.json`](frontend/package.json))
-- **Live Atlassian Deployment (not yet run in this workspace):**
-  - Authenticated Atlassian Forge CLI (`manifest.yml` to be initialized/verified during live setup)
-  - Target Jira Cloud / Confluence Cloud sandbox site with Teamwork Graph search enabled
-  - **Org-Admin / Site-Admin scope approval** for declared Forge search/app scopes
-  - **Two separate real Atlassian accounts** in isolated browser profiles (zero impersonation)
+- **Live Atlassian Deployment:**
+  - Authenticated Atlassian Forge CLI (`manifest.yml` configured with Forge SQL & least-privilege `read:graph:document:external` scope)
+  - Target Jira Cloud site with Teamwork Graph enabled (`https://one-atlas-vsxu.atlassian.net`)
+  - **Org-Admin / Site-Admin scope approval** for declared Forge Teamwork Graph scopes
+  - **Two separate real Atlassian accounts** in isolated browser sessions (zero impersonation)
 
 ---
 
@@ -92,11 +92,10 @@ node scripts/validate-demo-seed.mjs --file .demo-seed.local.json
 
 Detailed step-by-step guides live in [`docs/`](docs/):
 
-- **Judge Installation & Setup Guide:** [`docs/judge-installation.md`](docs/judge-installation.md) — Public install link: `<PENDING_EXTERNAL_SHARING_LINK>`
+- **Source Repository:** [`https://github.com/vocll/contextfence`](https://github.com/vocll/contextfence)
+- **Judge Installation & Setup Guide:** [`docs/judge-installation.md`](docs/judge-installation.md) — [Public Production Install Link](https://developer.atlassian.com/console/install/4193e5d4-1cbb-46f2-b12a-e6ed1e2dce0b?signature=AYABeIhjQu44y3m3xs0rPbPU804AAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBHpwEbAHden1pyrcufJLDxwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDNQClg7q8lM4USQEWwIBEIA7HgTko%2B7gP8F8UTA%2F9AE3TZOPBbGR6rskHkx4d7CAXX2WfJS08jiEMWg7HY6oLOiXecHBHX0ad1hsDXUAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgE%2B5SfHep1Z7h6kHIu2033BAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMAl1qkCBfOzRbLfvQAgEQgDvYxsGCAtvktCj9UXRPJobqvx3pASfeQxc0YU2vHLCXsOdvu9S6raU%2BIOATrqVfG8GDGt3iP5GCA8UVWQAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEASB%2BI7Bob%2BdzF6Ly8URFrQMAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAwSJXqlfWys9DLnIAkCARCAOyH5lZn85HgZOPlwmhLT%2Bz18V0YlQxBWLxlmdKClDfpyD5EZF3WONStOFLyQ%2FlS1E5R57OD592uiiHqNAgAAAAAMAAAQAAAAAAAAAAAAAAAAAGiRElPG7chCNagT4IXD0y7%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADJosffox4XEL225rcRjlZ%2FXgeTVPp30xALuFSq2hPn55jvFWr1Yn%2FyGPNHoi87LHGkKeMXpjH5zoBSWzpbi6Nx%2BOdo%3D&product=jira)
 - **Demo Runbook (< 5 min walkthrough + smoke table + fallbacks):** [`docs/demo-runbook.md`](docs/demo-runbook.md) — Public video link: `<PENDING_RECORDING_URL>`
 - **Security & Data Handling Policy:** [`docs/security-and-data-handling.md`](docs/security-and-data-handling.md)
-
-_(Live Forge app creation, `manifest.yml` provisioning, Teamwork Graph live POC, staging/production Forge SQL deployment, external sharing generation, and demo video recording remain `[!]` blocked offline awaiting live Forge CLI & sandbox tenant credentials.)_
 
 ---
 

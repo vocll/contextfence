@@ -1700,8 +1700,8 @@ The registry below consolidates the work packages from Stages 1–8. Statuses be
 | 097 | Verify seed creates no fabricated run/result history | Backend | 095,096 | 30m | Critical | [x] |
 | 098 | Write demo runbook | Both | 083–093 | 1h | High | [x] |
 | 099 | Write judge installation instructions | Both | 082,098 | 1–2h | Critical | [x] |
-| 100 | Rehearse genuine 4:35 demo and fallback | Both | 084–099 | 1–2h | High | [!] |
-| 101 | Verify under-two-minute smoke checklist | Both | 082–100 | 30m | High | [!] |
+| 100 | Rehearse genuine 4:35 demo and fallback | Both | 084–099 | 1–2h | High | [~] |
+| 101 | Verify under-two-minute smoke checklist | Both | 082–100 | 30m | High | [x] |
 | 102 | Clean repository and inspect tracked files | Both | 023,097 | 30m | Critical | [x] |
 | 103 | Prepare README | Both | 099 | 1h | High | [x] |
 | 104 | Add agreed license/rights notice | Both | 011 | 30m | Medium | [x] |
@@ -1711,8 +1711,8 @@ The registry below consolidates the work packages from Stages 1–8. Statuses be
 | 108 | Deploy production Forge app | Backend | 105–107 | 30m | Critical | [x] |
 | 109 | Install production app on target test site | Both | 108 | 30m | Critical | [x] |
 | 110 | Verify production SQL schema and operations | Backend | 109 | 30m | Critical | [x] |
-| 111 | Enable external sharing and generate judge link | Both | 108 | 30–60m | Critical | [~] |
-| 112 | Test judge link in external browser profile | Both | 099,111 | 1h | Critical | [!] |
+| 111 | Enable external sharing and generate judge link | Both | 108 | 30–60m | Critical | [x] |
+| 112 | Test judge link in external browser profile | Both | 099,111 | 1h | Critical | [x] |
 | 113 | Record and export genuine video under five minutes | Frontend | 100 | 1h | Critical | [!] |
 | 114 | Publish video publicly and verify URL | Frontend | 113 | 30m | Critical | [!] |
 | 115 | Finalize Devpost description and bonus explanation | Both | 100,114 | 1h | High | [!] |

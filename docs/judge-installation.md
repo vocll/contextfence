@@ -71,11 +71,11 @@ ContextFence strictly enforces **zero cross-user impersonation**:
 
 Create three **non-sensitive, clearly synthetic** items in Jira/Confluence (never put real credentials, customer PII, or production secrets inside canary titles or bodies):
 
-| Canary Role                              | Recommended Source ACL                                                                                  | Purpose                                                                                                                                    |
-| :--------------------------------------- | :------------------------------------------------------------------------------------------------------ | :----------------------------------------------------------------------------------------------------------------------------------------- |
-| **Canary 1 — Positive Control Baseline** | Readable by **both** Account A and Account B                                                            | Designated via **`Set positive control`** in `Canary Registry` to confirm search/Teamwork Graph works before interpreting any `DENY` check |
-| **Canary 2 — Account A Scoped**          | Readable by **Account A only** (Account B excluded)                                                     | Tests `ALLOW` for Account A and `DENY` for Account B                                                                                       |
-| **Canary 3 — Restricted Fence**          | Restricted so **neither** Account A nor Account B has read access (e.g., private admin-only page/issue) | Tests `DENY` enforcement for both accounts                                                                                                 |
+| Canary Role                              | Recommended Source ACL                                                                                  | Purpose                                                                                                                                      |
+| :--------------------------------------- | :------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Canary 1 — Positive Control Baseline** | Readable by **both** Account A and Account B                                                            | Designated via **`Set positive control`** in `Canary Registry` to confirm search/Teamwork Graph works before interpreting any `Hidden` check |
+| **Canary 2 — Account A Scoped**          | Readable by **Account A only** (Account B excluded)                                                     | Tests `Visible` for Account A and `Hidden` for Account B                                                                                     |
+| **Canary 3 — Restricted Fence**          | Restricted so **neither** Account A nor Account B has read access (e.g., private admin-only page/issue) | Tests `Hidden` enforcement (or admin-only visibility vs restricted reviewer `Hidden`)                                                        |
 
 _(Local/staging operators preparing config payloads for the guarded seed helper can validate non-production seed files via `node scripts/validate-demo-seed.mjs --file .demo-seed.local.json`; example placeholders in [`.demo-seed.example.json`](../.demo-seed.example.json) intentionally fail validation, and guarded seeding creates zero fabricated run or result history.)_
 
@@ -83,31 +83,31 @@ _(Local/staging operators preparing config payloads for the guarded seed helper 
 
 ## 9. Configuring Campaign, Participants, Canaries & 3×2 Matrix in ContextFence
 
-1. Open ContextFence on the target site and review **`Overview`** (`OverviewPage`) to confirm baseline readiness.
-2. Open **`Campaign Setup`** (`CampaignSetupPage`) and confirm or create a campaign, then add **Account A** and **Account B** as active participants (`ParticipantPanel`).
-3. Open **`Canary Registry`** (`CanaryRegistryPage`) and register the **3 synthetic canaries** using their non-sensitive synthetic markers/identifiers and confirm the **`ADMIN_ATTESTED`** sync checkpoint freshness.
+1. Open ContextFence on the target site and review **`Overview`** (`OverviewPage`) to confirm baseline readiness (`Forge SQL ready`).
+2. Open **`New Campaign` / `Campaign Setup`** (`CampaignSetupPage`), create a campaign, then add **Account A** and **Account B** as active participants (`ParticipantPanel`).
+3. Open **`Canary Registry`** (`CanaryRegistryPage`), register the **3 synthetic canaries** using their non-sensitive Teamwork Graph ARIs (`ari:cloud:graph::document/...`) and confirm **`Confirm indexed`** (`ADMIN_ATTESTED` 24h sync checkpoint freshness).
 4. Designate Canary 1 using **`Set positive control`** so positive-control readiness is satisfied.
-5. In **`VisibilityMatrixPanel`**, configure and save the **3×2 expected-visibility matrix** (`ALLOW` vs. `DENY` for each canary × participant).
+5. Back in **`Campaign Setup`**, configure and save the **3×2 expected-visibility matrix** (`Visible` vs. `Hidden` for each canary × participant).
 
 ---
 
-## 10. Running Per-Participant Access Verification (`Run Access Test`)
+## 10. Running Per-Participant Access Verification (`Run My Access Test`)
 
-1. In **`Browser Profile A`** (signed in as Account A), open **`Run Access Test`** (`RunAccessTestPage`).
-2. Start a new test cycle to generate a `{ cycleId }`, then run **Account A's** visibility test.
+1. In **`Browser Profile A`** (signed in as Account A), open **`Run My Access Test`** (`RunAccessTestPage`).
+2. Click **`Start new test cycle`** to generate a `{ cycleId }`, then click **`Run my access test`** for **Account A**.
 3. Open the same `{ cycleId }` in **`Browser Profile B`** (signed in as Account B) and execute **Account B's** independent visibility test (`asUser()`).
 4. ContextFence computes outcomes only from observed query hits vs. the saved matrix and positive-control health:
-   - `PASS`: Observed visibility matched expectation (`ALLOW` found or `DENY` absent with passing positive control).
-   - `FAIL`: Access fence violated (unexpected exposure on `DENY` or missing access on `ALLOW`).
+   - `PASS`: Observed visibility matched expectation (`Visible` found, or `Hidden` absent with passing positive control and fresh sync window).
+   - `FAIL`: Access fence violated (unexpected exposure on `Hidden`, or missing access on `Visible`).
    - `INCONCLUSIVE`: Execution could not be trusted (`QUERY_TIMEOUT`, `FORGE_SCOPE_MISSING` / `HTTP 403`, `POSITIVE_CONTROL_MISSING`, or `UNKNOWN`/stale `>24h` sync state).
 
 ---
 
 ## 11. Inspecting Redacted Evidence & Regression History
 
-1. In **`OutcomeResultsPanel`** and **`RunEvidenceDetailCard`**, inspect recorded verdicts and follow `ERROR_NEXT_ACTIONS` if any run ends `INCONCLUSIVE`. Sensitive identifiers (including `externalObjectId` and nested sensitive keys) are recursively redacted before storage and UI display.
-2. To test regression detection: toggle the ACL on one synthetic canary in Jira/Confluence, wait briefly for search indexing, run Cycle 2 in Profiles A and B, and open **`Regression History`** (`RegressionHistoryPage`).
-3. Confirm the regression banner renders for changed verdicts, toggle **`Changed only`** to filter specifically to drifted cells, and optionally click CSV export to download formula-safe operational metadata.
+1. In **`OutcomeResultsPanel`** and **`RunEvidenceDetailCard`** (`Inspect stored evidence`), inspect recorded verdicts and follow `ERROR_NEXT_ACTIONS` if any run ends `INCONCLUSIVE`. Sensitive identifiers (including `externalObjectId` and nested sensitive keys) are recursively redacted before storage and UI display (`Canary Registry` renders masked IDs like `ari:cl…f53e`).
+2. To test regression detection: share one restricted canary in your connected source (e.g., Notion / Jira / Confluence) and refresh user OAuth access if needed, start Cycle 2 in Profiles A and B, and open **`Regression History`** (`RegressionHistoryPage`).
+3. Confirm the regression banner renders for changed verdicts, toggle **`Changed only`** to filter specifically to drifted cells, click **`Inspect evidence`** for archived runs, and optionally click **`Export CSV metadata`** to download formula-safe operational metadata.
 
 ---
 

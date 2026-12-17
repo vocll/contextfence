@@ -1,0 +1,107 @@
+# ContextFence — First-Prize Codegeist 2026 Demo & Recording Playbook (Windows)
+
+> **Target Video Length:** **4 minutes 15 seconds – 4 minutes 35 seconds** _(Hard Codegeist limit: strictly under 5:00 — leave at least 25s margin)._  
+> **Video Specs:** `1920 x 1080` (`16:9`), `30 fps`, `.mp4` (H.264), clear voiceover microphone, clean browser windows (zero bookmarks bar or Windows notifications).  
+> **Prerequisite:** Finish [`docs/windows-friend-setup.md`](windows-friend-setup.md) first so Chrome Profile A (`Admin`), Chrome Profile B (`Restricted Reviewer`), Notion, and Cycle 1 (`PASS`) are ready before you hit Record.
+
+---
+
+## Quick Concept Cheat Sheet (`So You Sound Like You Built It!`)
+
+Even if you've never seen the codebase, keep these 5 plain-English definitions in mind while speaking — judges love clear, confident delivery:
+
+1. **Atlassian Forge & `Runs on Atlassian`:** Atlassian's serverless cloud platform. **`Runs on Atlassian`** means 100% of ContextFence's backend, frontend, and database run inside Atlassian's own cloud — zero external servers, zero external data leaks.
+2. **Forge SQL:** Built-in Atlassian SQL database storing only campaign configs, canary IDs, verdicts (`PASS`/`FAIL`/`INCONCLUSIVE`), and redacted audit trails — **never** storing document text or user passwords.
+3. **Teamwork Graph (`read:graph:document:external`):** Atlassian's unified knowledge graph connecting Jira/Confluence with external tools like Notion. ContextFence requests only this single read scope.
+4. **Zero Impersonation (`api.asUser()`):** Admin (`Account A`) cannot run checks pretending to be Reviewer (`Account B`). Reviewer must run their own test in their own signed-in session.
+5. **Positive Control (`ORG-SHARED-01`):** A document everyone _must_ be able to see. If ContextFence checks permissions and doesn't even find the Positive Control (for example because OAuth isn't connected yet), ContextFence refuses to lie `"Hidden = Safe!"` and outputs **`INCONCLUSIVE` (`POSITIVE_CONTROL_MISSING`)**.
+
+---
+
+## 1. Why This Script Wins First Prize
+
+Judges evaluate Codegeist entries on **Problem Clarity, Technical Security Depth, Teamwork Graph Execution, and Polish**. Most teams show a happy-path CRUD screen. This script hits **4 winning moments** in 4.5 minutes:
+
+1. **Instant Hook (0:00–0:20):** Real security nightmare — one accidental Notion share silently exposes confidential docs inside Atlassian Rovo / Teamwork Graph.
+2. **Defensive Honesty (`INCONCLUSIVE`):** Shows why ordinary permission checks lie (`"Not found = Hidden = Safe!"`), whereas ContextFence enforces a Positive Control (`ORG-SHARED-01`) + 24h sync-freshness gate (`ADMIN_ATTESTED`).
+3. **Live Two-User Leak Catch (`PASS` -> `FAIL`):** Two visibly different Chrome Profiles (`Green/Blue Admin` vs `Orange Restricted`). Share `FIN-RESTRICTED-01` in Notion → Reviewer runs Cycle 2 → **`FAIL / UNEXPECTED_DOCUMENT_ACCESS`** triggers **live via `curated:objects@2026-12-13` Teamwork Graph lookup (even before Rovo full-text search finishes re-indexing!)**, while `ENG-RESTRICTED-01` stays `Hidden`.
+4. **Enterprise Audit Craft:** Shows masked evidence ARIs (`ari:cl…...`), **`Changed only`** diff filter, formula-safe CSV export, and **`Runs on Atlassian`** compliance.
+
+---
+
+## 2. Windows OBS Studio Setup (`5 Minutes`)
+
+1. Open **OBS Studio**:
+   - **Settings → Video:** Base Canvas = **`1920x1080`**, Output Scaled = **`1920x1080`**, FPS = **`30`**.
+   - **Settings → Output:** Recording Format = **`MPEG-4 (.mp4)`**, Recording Quality = **`High Quality, Medium File Size`**.
+   - **Settings → Audio:** Pick your microphone under **`Mic/Aux`**; set **`Desktop Audio` = Disabled** (prevents Windows notification chimes from interrupting your narration). Speak naturally — level meter should hit yellow (`-12 dB` to `-6 dB`), not red!
+2. Under **Sources**, click **`+`** → choose **`Display Capture`** _(not Window Capture — Display Capture cleanly records switching between `CF Profile A`, `Notion`, and `CF Profile B` with `Alt + Tab`)_.
+3. **Arrange Your Browser Windows Before Clicking `Start Recording`:**
+   - **Window 1 (`CF Profile A - Admin`, Green/Blue Chrome):**
+     - **Tab 1:** Jira → **`ContextFence`** → **`Overview`** (`Forge SQL ready` badge visible; press **`[`** inside Jira to collapse the outer Jira left menu!).
+     - **Tab 2:** **Notion** open to **`FIN-RESTRICTED-01 FY2027 Finance Budget Planning`** (`Private` initially, ready to click `Share` in Act 4).
+   - **Window 2 (`CF Profile B - Reviewer`, Orange/Red Chrome):**
+     - **Tab 1:** Jira → **`ContextFence`** → **`Run My Access Test`** (`Restricted Reviewer` signed in, `Cycle 1 PASS` or `Cycle 2 RUNNING` ready).
+     - _(If you have a second tab with `https://id.atlassian.com/manage-profile/apps`, great for quick OAuth refresh during Act 4 — or pause OBS/trim the 15-second OAuth refresh smoothly in **Clipchamp** so the demo flows briskly without dead waiting!)_
+
+---
+
+## 3. Shot-by-Shot First-Prize Demo Script (`4:25 Total`)
+
+### Act 1 — `0:00 – 0:45` | The Hook & Overview Command Center (`CF Profile A - Admin`)
+
+| Time            | What You Do on Screen                                                                                                                                                                                                                   | Exact Words to Say (Speak Calmly & Confidently)                                                                                                                                                                                                                                                                                                                   |
+| :-------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **0:00 – 0:20** | Start on ContextFence **`Overview`** (`CF Profile A`, outer Jira sidebar collapsed `[`). Move mouse smoothly over `Notion External Access Governance`, `ACTIVE`, and top-right **`Forge SQL ready`** badge.                             | _"When teams connect external apps like Notion into Atlassian Teamwork Graph and Rovo, one accidental share click in Notion can silently expose confidential finance or engineering docs inside Jira. Most teams only test this with manual screenshots or risky admin impersonation. Meet **ContextFence** — test who can see what, and catch when it changes."_ |
+| **0:20 – 0:45** | Scroll smoothly down **`Overview`**, pointing to `Most recent genuine cycle`, `Participant progress`, **`Checkpoint readiness: 3 / 3` (`1 positive control(s) configured`)**, and **`Admin attested`** (`Within 24h freshness window`). | _"ContextFence runs **100% natively on Atlassian** using Forge Custom UI, Forge SQL, and least-privilege Teamwork Graph APIs — zero external servers. Notice how every campaign tracks participant completion alongside a 24-hour sync-freshness checkpoint so stale connector indexing never fakes a passing audit."_                                            |
+
+---
+
+### Act 2 — `0:45 – 1:40` | Setup, Zero-Secret Canaries & `3×2` Matrix (`CF Profile A - Admin`)
+
+| Time            | What You Do on Screen                                                                                                                                                                                                                                                                                                                                             | Exact Words to Say                                                                                                                                                                                                                                                                                                             |
+| :-------------- | :---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **0:45 – 1:10** | Click **`Campaign Setup`** in the ContextFence sidebar. Point cursor over **`Assigned participants`** (`Admin` and `Restricted Reviewer`, distinct `712020:...` Account IDs).                                                                                                                                                                                     | _"In **Campaign Setup**, we enroll two real Atlassian accounts: an Org Admin and a non-admin Restricted Reviewer. ContextFence enforces **zero cross-user impersonation** — backend Forge resolvers read identity exclusively from Forge session context, so Admin can never spoof a check as another user."_                  |
+| **1:10 – 1:40** | Click **`Canary Registry`**. Point to `ORG-SHARED-01 Company Handbook` (`Positive control` badge + `Admin attested`), `FIN-RESTRICTED-01`, and `ENG-RESTRICTED-01`. Then click **`Back to Campaign Setup`** and show **`Expected visibility matrix`** (`6 / 6 explicit`: Admin = 3 `Visible`; Reviewer = `ORG-SHARED-01 Visible`, both restricted docs `Hidden`). | _"In **Canary Registry**, we register three non-sensitive synthetic Notion pages via their Teamwork Graph ARIs. We store zero document text and zero credentials — only masked identifiers. We flag `ORG-SHARED-01` as our **Positive Control**, and lock in expected `Visible` vs `Hidden` rules inside our **3×2 matrix**."_ |
+
+---
+
+### Act 3 — `1:40 – 2:35` | Why `INCONCLUSIVE` Matters + Cycle 1 Baseline (`Regression History` in `CF Profile A`)
+
+_(Remember: `Run My Access Test` always displays the active **Cycle 2** (`0` runs so far), while **`Regression History`** holds **Cycle 1's** archived runs — so stay right in `Regression History` during Act 3!)_
+
+| Time            | What You Do on Screen                                                                                                                                                                                                                                                                                                                                              | Exact Words to Say                                                                                                                                                                                                                                                                                                                                                                                      |
+| :-------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **1:40 – 2:05** | Stay in **`CF Profile A`** → click **`Regression History`**. Click Cycle 1 (`COMPLETED`), then in **Recorded test runs** click **`Inspect evidence`** on the earlier pre-OAuth run (`INCONCLUSIVE` / `Pos-control missing`) so judges see the yellow safety banner + 3 `INCONCLUSIVE` rows.                                                                        | _"Here is a critical engineering safeguard: when a user hasn't authorized Notion OAuth yet — or upstream search fails — naive tools see missing docs and falsely say 'Everything's Hidden — PASS!'. ContextFence tests our Positive Control `ORG-SHARED-01` first. When it isn't returned, ContextFence downgrades the entire run to **`INCONCLUSIVE / POSITIVE_CONTROL_MISSING`** — refusing to lie."_ |
+| **2:05 – 2:35** | Close the evidence card and click **`Inspect evidence`** on **`Restricted Reviewer`'s Cycle 1 post-OAuth run (`PASS`)** showing **`ORG-SHARED-01 = Visible (PASS)`**, **`FIN-RESTRICTED-01 = Hidden (PASS)`**, **`ENG-RESTRICTED-01 = Hidden (PASS)`**. Then close it and `Alt + Tab` to **`CF Profile B`** (`Orange Chrome`) showing **`Cycle 2 RUNNING`** ready. | _"Once our **Restricted Reviewer** connects Notion OAuth in their own isolated Chrome profile for `ORG-SHARED-01` only, ContextFence probes Teamwork Graph strictly under `api.asUser()`. `ORG-SHARED-01` is visible and both restricted pages stay hidden — locking in a clean **`PASS` baseline** before Cycle 2 begins."_                                                                            |
+
+---
+
+### Act 4 — `2:35 – 3:40` | Live Notion ACL Leak & Instant Catch (`Cycle 2 FAIL!`)
+
+_(Tip: Before recording this moment, finalize Cycle 1 (`Finalize cycle`) and click `Start new test cycle` so **Cycle 2** is `RUNNING`! When you switch to Notion to share `FIN-RESTRICTED-01` and refresh Profile B's Notion OAuth `Select pages` — if OAuth takes 15–20 seconds of clicking, just cut those 15 seconds cleanly in Windows Clipchamp after recording so viewers stay engaged!)_
+
+| Time            | What You Do on Screen                                                                                                                                                                                                                                                                                                                                                                                        | Exact Words to Say                                                                                                                                                                                                                                                                                                                                                                                |
+| :-------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **2:35 – 3:05** | **`Alt + Tab`** back to **`CF Profile A`** → click Tab 2 (**Notion** `FIN-RESTRICTED-01 FY2027 Finance Budget Planning`). Click **`Share`** → add **Email 2 (`Restricted Reviewer`)** with **`Full access`**. _(Show `ENG-RESTRICTED-01` stays untouched Private.)_ Briefly explain/complete Profile B refreshing `Rovo Search - Notion` (`Select pages` now exposes `ORG-SHARED-01` + `FIN-RESTRICTED-01`). | _"Now let's trigger real-world permission drift. In Notion, someone accidentally shares **`FIN-RESTRICTED-01`** with our Restricted Reviewer (`Full access`), while keeping `ENG-RESTRICTED-01` strictly private — and the reviewer's Notion OAuth reflects the updated pages."_                                                                                                                  |
+| **3:05 – 3:40** | **`Alt + Tab`** to **`CF Profile B`** (`Restricted Reviewer`) on **`Run My Access Test`** (`Cycle 2 RUNNING`). Click **`Run my access test`**. Wait ~2–4 seconds for the red **`Access test completed: FAIL`** toast and table! Hover over **`FIN-RESTRICTED-01`**: `Expected Hidden`, `Observed Visible` → **`FAIL` (`UNEXPECTED_DOCUMENT_ACCESS`)**.                                                       | _"Back in **`CF Profile B`** inside **Cycle 2**, clicking **`Run my access test`** queries Teamwork Graph live (`curated:objects@2026-12-13`). Look at that — **instant `FAIL`: `UNEXPECTED_DOCUMENT_ACCESS`** on `FIN-RESTRICTED-01`, while `ENG-RESTRICTED-01` remains safely `Hidden`. Even before Rovo full-text search finishes re-indexing, ContextFence catches the exact document leak!"_ |
+
+---
+
+### Act 5 — `3:40 – 4:25` | Redacted Audit Evidence, `Changed only` Diff & CSV Export
+
+| Time            | What You Do on Screen                                                                                                                                                                                                                                                                                                                                                                                                                             | Exact Words to Say                                                                                                                                                                                                                                                                                                              |
+| :-------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **3:40 – 4:05** | Click **`Inspect stored evidence`** (point to **`Run evidence detail`**: `Run ID`, `Authenticated tester`, `Query key / version` = `curated:objects@2026-12-13`, `Request timestamp`, and zero document content!). Close it → click **`Regression History`** → highlight `"Regression introduced: 1 canary document(s) transitioned to FAIL"` → check **`Changed only`** so ONLY `FIN-RESTRICTED-01` (`Hidden / PASS -> Visible / FAIL`) appears. | _"Inspecting stored evidence confirms ContextFence never stores document snippets — only minimal metadata, `curated:objects` query version, and timestamps. In **Regression History**, comparing Cycle 1 vs Cycle 2 pinpoints the exact drifted document, and checking **`Changed only`** filters straight to the regression."_ |
+| **4:05 – 4:25** | Click **`Export CSV metadata`** (point to confirmation banner `"Exported CSV metadata... with zero document body content"`). **`Alt + Tab`** back to **`CF Profile A`** → click **`Overview`** (showing **`LATEST OUTCOME: FAIL`** & **`Verified regressions in latest cycle`**!).                                                                                                                                                                | _"One click exports a formula-safe CSV audit trail, and **Overview** surfaces the active workspace regression automatically. ContextFence deploys with one least-privilege scope (`read:graph:document:external`), Forge SQL persistence, and full **`Runs on Atlassian`** eligibility. Thank you!"_                            |
+
+---
+
+## 4. Final Quality Check Before Sending the Video Link
+
+1. **Trim dead pauses in Clipchamp** (Windows 11 built-in) so total duration is **`4:15 – 4:40`** (`< 5:00` mandatory).
+2. Watch the exported `.mp4` once from start to finish:
+   - Text inside Jira (`PASS`, `FAIL`, `UNEXPECTED_DOCUMENT_ACCESS`, `Forge SQL ready`) is easy to read.
+   - Your voice is clear and zero personal emails/bookmarks/notifications popped up.
+3. Upload to **YouTube (`Unlisted` or `Public` — never `Private`!)** or public Vimeo/Loom.
+4. Send the YouTube/Loom link back to your teammate so they add it to `README.md`, `docs/demo-runbook.md`, and the Devpost submission!

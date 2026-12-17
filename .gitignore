@@ -1,0 +1,12 @@
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+coverage/
+.env
+.env.*
+!.env.example
+.demo-seed.local.json
+*.log
+.DS_Store
+.forge/

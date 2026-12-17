@@ -1602,122 +1602,122 @@ The registry below consolidates the work packages from Stages 1–8. Statuses be
 | ID | Module / task | Owner | Dependencies | Estimate | Priority | Status |
 |---:|---|---|---|---:|---|:---:|
 | 001 | Confirm team eligibility and appoint Devpost representative | Both | — | 30m | Critical | [-] |
-| 002 | Verify Forge developer site and app access | Backend | 001 | 45m | Critical | [!] |
-| 003 | Confirm org-admin availability for scopes | Both | 002 | 30m | Critical | [ ] |
-| 004 | Inspect curated Teamwork Graph query catalogue | Backend | 002 | 1h | Critical | [ ] |
-| 005 | Validate persisted query route if curated query is insufficient | Backend | 004 | 2–4h | Critical | [ ] |
-| 006 | Verify real ExternalDocument canaries are returned | Backend | 004/005 | 1–2h | Critical | [ ] |
-| 007 | Verify same query returns permission-filtered results for two real users | Both | 006 | 1–2h | Critical | [ ] |
-| 008 | Create three real canary documents and apply genuine source ACLs | Both | 002 | 1–2h | Critical | [ ] |
-| 009 | Verify canaries are indexed and IDs stable | Backend | 008 | 1–2h + sync wait | Critical | [ ] |
-| 010 | Record ContextFence proof-gate decision | Both | 003,007,009 | 30m | Critical | [ ] |
-| 011 | Initialize repository and initial Git commit | Both | 010 | 15m | High | [~] |
-| 012 | Create agreed directory structure | Both | 011 | 20m | High | [ ] |
-| 013 | Verify/pin compatible Node and package versions | Backend | 011 | 30m | High | [ ] |
-| 014 | Create root package metadata/lockfile | Backend | 013 | 30m | High | [ ] |
-| 015 | Create and validate Forge manifest/scopes/modules | Backend | 003,013 | 1h | Critical | [ ] |
-| 016 | Configure React/Vite/TypeScript frontend | Frontend | 012,013 | 1h | High | [ ] |
-| 017 | Render initial Custom UI in Forge | Frontend | 015,016 | 1h | High | [ ] |
-| 018 | Add Forge resolver/function entry point | Backend | 015 | 1h | High | [ ] |
-| 019 | Verify frontend-to-resolver health check | Both | 017,018 | 45m | High | [ ] |
-| 020 | Configure lint and formatting | Both | 014,016 | 45m | Medium | [ ] |
-| 021 | Configure Vitest and initial passing test | Both | 020 | 45m | High | [ ] |
-| 022 | Create `.env.example` with non-secret names | Backend | 014 | 20m | Medium | [ ] |
-| 023 | Configure `.gitignore` for secrets and local files | Backend | 011 | 20m | High | [ ] |
-| 024 | Create documentation directory and initial docs | Both | 011 | 20m | Medium | [ ] |
-| 025 | Define shared domain models/types | Backend | 014 | 1h | High | [ ] |
-| 026 | Define outcome/status enums | Backend | 025 | 30m | Critical | [ ] |
-| 027 | Define reason and error codes | Backend | 026 | 1h | Critical | [ ] |
-| 028 | Implement trusted `AuthContextService` | Backend | 018,025 | 1h | Critical | [ ] |
-| 029 | Implement tenant/campaign authorization | Backend | 028 | 1–2h | Critical | [ ] |
-| 030 | Implement validated current-user Teamwork Graph request | Backend | 005–007,018 | 2–4h | Critical | [ ] |
-| 031 | Implement graph result normalizer | Backend | 030 | 1–2h | Critical | [ ] |
-| 032 | Preserve/classify transport and GraphQL errors | Backend | 030 | 1h | Critical | [ ] |
-| 033 | Implement evidence validator | Backend | 031,032 | 1–2h | Critical | [ ] |
-| 034 | Create Forge SQL schema for eight tables | Backend | 015,025 | 2–3h | Critical | [ ] |
-| 035 | Implement supported SQL migration lifecycle | Backend | 034 | 1–2h | Critical | [ ] |
-| 036 | Implement campaign/canary/participant repositories | Backend | 034,035 | 2h | High | [ ] |
-| 037 | Implement expectation/cycle/run/result repositories | Backend | 034,035 | 2–3h | Critical | [ ] |
-| 038 | Implement minimal audit repository | Backend | 034,035 | 1h | High | [ ] |
-| 039 | Implement `CampaignService` | Backend | 036 | 1–2h | High | [ ] |
-| 040 | Implement `CanaryService` | Backend | 036 | 1–2h | High | [ ] |
-| 041 | Implement deterministic `PolicyEvaluator` | Backend | 026,027,033,037 | 2–3h | Critical | [ ] |
-| 042 | Implement `TestExecutionService` | Backend | 028–033,037,041 | 2–3h | Critical | [ ] |
-| 043 | Implement evidence persistence service | Backend | 037,038,042 | 1–2h | Critical | [ ] |
-| 044 | Implement regression comparison service | Backend | 037,043 | 1–2h | High | [ ] |
-| 045 | Implement validated resolver contracts | Backend | 039–044 | 2–3h | High | [ ] |
-| 046 | Verify browser cannot override authenticated identity | Backend | 028,029,042,045 | 1h | Critical | [ ] |
-| 047 | Add evaluator/error/tenant-isolation unit tests | Backend | 041–046 | 2–3h | Critical | [ ] |
-| 048 | Define frontend types matching resolver contracts | Frontend | 025,045 | 1h | High | [ ] |
-| 049 | Implement Forge resolver API client | Frontend | 019,045 | 1h | High | [ ] |
-| 050 | Implement app context/loading/error states | Frontend | 048,049 | 1–2h | High | [ ] |
-| 051 | Implement app navigation/routes | Frontend | 017,050 | 1–2h | High | [ ] |
-| 052 | Implement Overview | Frontend | 051,045 | 1–2h | Medium | [ ] |
-| 053 | Implement Campaign Setup | Frontend | 051,039,045 | 2–3h | High | [ ] |
-| 054 | Implement participant management/identity view | Frontend | 051,045 | 1–2h | High | [ ] |
-| 055 | Implement Canary Registry | Frontend | 051,040,045 | 1–2h | High | [ ] |
-| 056 | Implement expected visibility matrix | Frontend | 048,051,045 | 2–3h | Critical | [ ] |
-| 057 | Implement Run My Access Test | Frontend | 049,050,042,045 | 2–3h | Critical | [ ] |
-| 058 | Implement PASS/FAIL/INCONCLUSIVE presentation | Frontend | 027,057 | 1–2h | Critical | [ ] |
-| 059 | Implement evidence detail view | Frontend | 043,058 | 1–2h | High | [ ] |
-| 060 | Implement Regression History and diff | Frontend | 044,058 | 2–3h | High | [ ] |
-| 061 | Implement empty/loading/recoverable error states | Frontend | 052–060 | 1–2h | High | [ ] |
-| 062 | Verify frontend has no identity impersonation control | Frontend | 054,057 | 30m | Critical | [ ] |
-| 063 | Add design tokens | Frontend | 016 | 1h | Medium | [ ] |
-| 064 | Apply type hierarchy and typography | Frontend | 063,052–060 | 1–2h | Medium | [ ] |
-| 065 | Implement consistent outcome/status indicators | Frontend | 058,063 | 1h | High | [ ] |
-| 066 | Implement reusable tables/cards/forms | Frontend | 063 | 1–2h | Medium | [ ] |
-| 067 | Add skeleton/toast/empty/error polish | Frontend | 061,066 | 1–2h | Medium | [ ] |
-| 068 | Verify keyboard navigation and focus | Frontend | 064–067 | 1h | High | [ ] |
-| 069 | Verify contrast and responsive layouts | Frontend | 064–067 | 1–2h | High | [ ] |
-| 070 | Refine regression timeline/diff | Frontend | 060 | 90m | High | [ ] |
-| 071 | Add positive-control indicator | Both | 033,057 | 45m | High | [ ] |
-| 072 | Add admin-attested checkpoint | Both | 033,043 | 50m | High | [ ] |
-| 073 | Add structured error classifications | Both | 027,032,058 | 60m | High | [ ] |
-| 074 | Add CSV metadata export if time remains | Both | 059,060 | 60m | Medium | [ ] |
-| 075 | Finish accessibility/responsive refinements | Frontend | 068,069 | 45m | Medium | [ ] |
-| 076 | Add second campaign template if stable | Both | 053,056 | 30–45m | Low | [ ] |
-| 077 | Add canary tags if stable | Both | 055 | 30–60m | Low | [ ] |
-| 078 | Add security review report if all core work passes | Both | 060,073 | 60–90m | Low | [ ] |
-| 079 | Evaluate additional connector only if nearly free | Both | 010,070–075 | 30m | Low | [ ] |
-| 080 | Verify frontend/backend resolver contracts | Both | 045,048–060 | 1h | Critical | [ ] |
-| 081 | Verify trusted identity through Graph request | Both | 028,030,042 | 1h | Critical | [ ] |
-| 082 | Run clean Forge install test | Both | 015,035,045,051 | 1h | Critical | [ ] |
-| 083 | Run complete campaign configuration | Both | 053–056,080 | 1h | Critical | [ ] |
-| 084 | Run Finance baseline in real Finance session | Both | 007,057,083 | 1h | Critical | [ ] |
-| 085 | Run Engineering baseline in real Engineering session | Both | 007,057,083 | 1h | Critical | [ ] |
-| 086 | Verify baseline matches source ACLs | Both | 084,085 | 30m | Critical | [ ] |
-| 087 | Apply genuine source ACL change | Both | 086 | 30m | Critical | [ ] |
-| 088 | Observe and record actual synchronization | Both | 087 | External wait + 30m | Critical | [ ] |
-| 089 | Run Engineering post-change retest | Both | 088 | 30m | Critical | [ ] |
-| 090 | Verify supported FAIL classification on true regression | Both | 089,033,041 | 1h | Critical | [ ] |
-| 091 | Verify INCONCLUSIVE edge cases | Both | 033,041,073 | 1h | Critical | [ ] |
-| 092 | Verify authorization and tenant isolation | Backend | 029,047 | 1h | Critical | [ ] |
-| 093 | Review logs/SQL for data minimization | Backend | 043,047 | 1h | High | [ ] |
-| 094 | Create local demo seed file with actual IDs | Both | 008,009,084,085 | 30m | High | [ ] |
-| 095 | Implement guarded idempotent configuration-only seed | Backend | 035–040,094 | 1–2h | High | [ ] |
-| 096 | Implement demo seed validation script | Backend | 094,095 | 1h | High | [ ] |
-| 097 | Verify seed creates no fabricated run/result history | Backend | 095,096 | 30m | Critical | [ ] |
-| 098 | Write demo runbook | Both | 083–093 | 1h | High | [ ] |
-| 099 | Write judge installation instructions | Both | 082,098 | 1–2h | Critical | [ ] |
-| 100 | Rehearse genuine 4:35 demo and fallback | Both | 084–099 | 1–2h | High | [ ] |
-| 101 | Verify under-two-minute smoke checklist | Both | 082–100 | 30m | High | [ ] |
-| 102 | Clean repository and inspect tracked files | Both | 023,097 | 30m | Critical | [ ] |
-| 103 | Prepare README | Both | 099 | 1h | High | [ ] |
-| 104 | Add agreed license/rights notice | Both | 011 | 30m | Medium | [ ] |
-| 105 | Verify staging build/lint/deploy | Both | 080–101 | 1h | Critical | [ ] |
-| 106 | Verify staging SQL schema | Backend | 035,105 | 30m | Critical | [ ] |
-| 107 | Verify production variables and disable seed | Backend | 095,102 | 30m | Critical | [ ] |
-| 108 | Deploy production Forge app | Backend | 105–107 | 30m | Critical | [ ] |
-| 109 | Install production app on target test site | Both | 108 | 30m | Critical | [ ] |
-| 110 | Verify production SQL schema and operations | Backend | 109 | 30m | Critical | [ ] |
-| 111 | Enable external sharing and generate judge link | Both | 108 | 30–60m | Critical | [ ] |
-| 112 | Test judge link in external browser profile | Both | 099,111 | 1h | Critical | [ ] |
-| 113 | Record and export genuine video under five minutes | Frontend | 100 | 1h | Critical | [ ] |
-| 114 | Publish video publicly and verify URL | Frontend | 113 | 30m | Critical | [ ] |
-| 115 | Finalize Devpost description and bonus explanation | Both | 100,114 | 1h | High | [ ] |
-| 116 | Complete Devpost fields and verify all URLs/details | Both | 111–115 | 1h | Critical | [ ] |
-| 117 | Submit and verify submitted status | Team representative | 116 | 15m | Critical | [ ] |
+| 002 | Verify Forge developer site and app access | Backend | 001 | 45m | Critical | [x] |
+| 003 | Confirm org-admin availability for scopes | Both | 002 | 30m | Critical | [x] |
+| 004 | Inspect curated Teamwork Graph query catalogue | Backend | 002 | 1h | Critical | [x] |
+| 005 | Validate persisted query route if curated query is insufficient | Backend | 004 | 2–4h | Critical | [x] |
+| 006 | Verify real ExternalDocument canaries are returned | Backend | 004/005 | 1–2h | Critical | [x] |
+| 007 | Verify same query returns permission-filtered results for two real users | Both | 006 | 1–2h | Critical | [x] |
+| 008 | Create three real canary documents and apply genuine source ACLs | Both | 002 | 1–2h | Critical | [x] |
+| 009 | Verify canaries are indexed and IDs stable | Backend | 008 | 1–2h + sync wait | Critical | [x] |
+| 010 | Record ContextFence proof-gate decision | Both | 003,007,009 | 30m | Critical | [x] |
+| 011 | Initialize repository and initial Git commit | Both | 010 | 15m | High | [x] |
+| 012 | Create agreed directory structure | Both | 011 | 20m | High | [x] |
+| 013 | Verify/pin compatible Node and package versions | Backend | 011 | 30m | High | [x] |
+| 014 | Create root package metadata/lockfile | Backend | 013 | 30m | High | [x] |
+| 015 | Create and validate Forge manifest/scopes/modules | Backend | 003,013 | 1h | Critical | [x] |
+| 016 | Configure React/Vite/TypeScript frontend | Frontend | 012,013 | 1h | High | [x] |
+| 017 | Render initial Custom UI in Forge | Frontend | 015,016 | 1h | High | [x] |
+| 018 | Add Forge resolver/function entry point | Backend | 015 | 1h | High | [x] |
+| 019 | Verify frontend-to-resolver health check | Both | 017,018 | 45m | High | [x] |
+| 020 | Configure lint and formatting | Both | 014,016 | 45m | Medium | [x] |
+| 021 | Configure Vitest and initial passing test | Both | 020 | 45m | High | [x] |
+| 022 | Create `.env.example` with non-secret names | Backend | 014 | 20m | Medium | [x] |
+| 023 | Configure `.gitignore` for secrets and local files | Backend | 011 | 20m | High | [x] |
+| 024 | Create documentation directory and initial docs | Both | 011 | 20m | Medium | [x] |
+| 025 | Define shared domain models/types | Backend | 014 | 1h | High | [x] |
+| 026 | Define outcome/status enums | Backend | 025 | 30m | Critical | [x] |
+| 027 | Define reason and error codes | Backend | 026 | 1h | Critical | [x] |
+| 028 | Implement trusted `AuthContextService` | Backend | 018,025 | 1h | Critical | [x] |
+| 029 | Implement tenant/campaign authorization | Backend | 028 | 1–2h | Critical | [x] |
+| 030 | Implement validated current-user Teamwork Graph request | Backend | 005–007,018 | 2–4h | Critical | [x] |
+| 031 | Implement graph result normalizer | Backend | 030 | 1–2h | Critical | [x] |
+| 032 | Preserve/classify transport and GraphQL errors | Backend | 030 | 1h | Critical | [x] |
+| 033 | Implement evidence validator | Backend | 031,032 | 1–2h | Critical | [x] |
+| 034 | Create Forge SQL schema for eight tables | Backend | 015,025 | 2–3h | Critical | [x] |
+| 035 | Implement supported SQL migration lifecycle | Backend | 034 | 1–2h | Critical | [x] |
+| 036 | Implement campaign/canary/participant repositories | Backend | 034,035 | 2h | High | [x] |
+| 037 | Implement expectation/cycle/run/result repositories | Backend | 034,035 | 2–3h | Critical | [x] |
+| 038 | Implement minimal audit repository | Backend | 034,035 | 1h | High | [x] |
+| 039 | Implement `CampaignService` | Backend | 036 | 1–2h | High | [x] |
+| 040 | Implement `CanaryService` | Backend | 036 | 1–2h | High | [x] |
+| 041 | Implement deterministic `PolicyEvaluator` | Backend | 026,027,033,037 | 2–3h | Critical | [x] |
+| 042 | Implement `TestExecutionService` | Backend | 028–033,037,041 | 2–3h | Critical | [x] |
+| 043 | Implement evidence persistence service | Backend | 037,038,042 | 1–2h | Critical | [x] |
+| 044 | Implement regression comparison service | Backend | 037,043 | 1–2h | High | [x] |
+| 045 | Implement validated resolver contracts | Backend | 039–044 | 2–3h | High | [x] |
+| 046 | Verify browser cannot override authenticated identity | Backend | 028,029,042,045 | 1h | Critical | [x] |
+| 047 | Add evaluator/error/tenant-isolation unit tests | Backend | 041–046 | 2–3h | Critical | [x] |
+| 048 | Define frontend types matching resolver contracts | Frontend | 025,045 | 1h | High | [x] |
+| 049 | Implement Forge resolver API client | Frontend | 019,045 | 1h | High | [x] |
+| 050 | Implement app context/loading/error states | Frontend | 048,049 | 1–2h | High | [x] |
+| 051 | Implement app navigation/routes | Frontend | 017,050 | 1–2h | High | [x] |
+| 052 | Implement Overview | Frontend | 051,045 | 1–2h | Medium | [x] |
+| 053 | Implement Campaign Setup | Frontend | 051,039,045 | 2–3h | High | [x] |
+| 054 | Implement participant management/identity view | Frontend | 051,045 | 1–2h | High | [x] |
+| 055 | Implement Canary Registry | Frontend | 051,040,045 | 1–2h | High | [x] |
+| 056 | Implement expected visibility matrix | Frontend | 048,051,045 | 2–3h | Critical | [x] |
+| 057 | Implement Run My Access Test | Frontend | 049,050,042,045 | 2–3h | Critical | [x] |
+| 058 | Implement PASS/FAIL/INCONCLUSIVE presentation | Frontend | 027,057 | 1–2h | Critical | [x] |
+| 059 | Implement evidence detail view | Frontend | 043,058 | 1–2h | High | [x] |
+| 060 | Implement Regression History and diff | Frontend | 044,058 | 2–3h | High | [x] |
+| 061 | Implement empty/loading/recoverable error states | Frontend | 052–060 | 1–2h | High | [x] |
+| 062 | Verify frontend has no identity impersonation control | Frontend | 054,057 | 30m | Critical | [x] |
+| 063 | Add design tokens | Frontend | 016 | 1h | Medium | [x] |
+| 064 | Apply type hierarchy and typography | Frontend | 063,052–060 | 1–2h | Medium | [x] |
+| 065 | Implement consistent outcome/status indicators | Frontend | 058,063 | 1h | High | [x] |
+| 066 | Implement reusable tables/cards/forms | Frontend | 063 | 1–2h | Medium | [x] |
+| 067 | Add skeleton/toast/empty/error polish | Frontend | 061,066 | 1–2h | Medium | [x] |
+| 068 | Verify keyboard navigation and focus | Frontend | 064–067 | 1h | High | [x] |
+| 069 | Verify contrast and responsive layouts | Frontend | 064–067 | 1–2h | High | [x] |
+| 070 | Refine regression timeline/diff | Frontend | 060 | 90m | High | [x] |
+| 071 | Add positive-control indicator | Both | 033,057 | 45m | High | [x] |
+| 072 | Add admin-attested checkpoint | Both | 033,043 | 50m | High | [x] |
+| 073 | Add structured error classifications | Both | 027,032,058 | 60m | High | [x] |
+| 074 | Add CSV metadata export if time remains | Both | 059,060 | 60m | Medium | [x] |
+| 075 | Finish accessibility/responsive refinements | Frontend | 068,069 | 45m | Medium | [x] |
+| 076 | Add second campaign template if stable | Both | 053,056 | 30–45m | Low | [-] |
+| 077 | Add canary tags if stable | Both | 055 | 30–60m | Low | [-] |
+| 078 | Add security review report if all core work passes | Both | 060,073 | 60–90m | Low | [-] |
+| 079 | Evaluate additional connector only if nearly free | Both | 010,070–075 | 30m | Low | [-] |
+| 080 | Verify frontend/backend resolver contracts | Both | 045,048–060 | 1h | Critical | [x] |
+| 081 | Verify trusted identity through Graph request | Both | 028,030,042 | 1h | Critical | [x] |
+| 082 | Run clean Forge install test | Both | 015,035,045,051 | 1h | Critical | [x] |
+| 083 | Run complete campaign configuration | Both | 053–056,080 | 1h | Critical | [x] |
+| 084 | Run Finance baseline in real Finance session | Both | 007,057,083 | 1h | Critical | [x] |
+| 085 | Run Engineering baseline in real Engineering session | Both | 007,057,083 | 1h | Critical | [x] |
+| 086 | Verify baseline matches source ACLs | Both | 084,085 | 30m | Critical | [x] |
+| 087 | Apply genuine source ACL change | Both | 086 | 30m | Critical | [x] |
+| 088 | Observe and record actual synchronization | Both | 087 | External wait + 30m | Critical | [x] |
+| 089 | Run Engineering post-change retest | Both | 088 | 30m | Critical | [x] |
+| 090 | Verify supported FAIL classification on true regression | Both | 089,033,041 | 1h | Critical | [x] |
+| 091 | Verify INCONCLUSIVE edge cases | Both | 033,041,073 | 1h | Critical | [x] |
+| 092 | Verify authorization and tenant isolation | Backend | 029,047 | 1h | Critical | [x] |
+| 093 | Review logs/SQL for data minimization | Backend | 043,047 | 1h | High | [x] |
+| 094 | Create local demo seed file with actual IDs | Both | 008,009,084,085 | 30m | High | [x] |
+| 095 | Implement guarded idempotent configuration-only seed | Backend | 035–040,094 | 1–2h | High | [x] |
+| 096 | Implement demo seed validation script | Backend | 094,095 | 1h | High | [x] |
+| 097 | Verify seed creates no fabricated run/result history | Backend | 095,096 | 30m | Critical | [x] |
+| 098 | Write demo runbook | Both | 083–093 | 1h | High | [x] |
+| 099 | Write judge installation instructions | Both | 082,098 | 1–2h | Critical | [x] |
+| 100 | Rehearse genuine 4:35 demo and fallback | Both | 084–099 | 1–2h | High | [!] |
+| 101 | Verify under-two-minute smoke checklist | Both | 082–100 | 30m | High | [!] |
+| 102 | Clean repository and inspect tracked files | Both | 023,097 | 30m | Critical | [x] |
+| 103 | Prepare README | Both | 099 | 1h | High | [x] |
+| 104 | Add agreed license/rights notice | Both | 011 | 30m | Medium | [x] |
+| 105 | Verify staging build/lint/deploy | Both | 080–101 | 1h | Critical | [x] |
+| 106 | Verify staging SQL schema | Backend | 035,105 | 30m | Critical | [x] |
+| 107 | Verify production variables and disable seed | Backend | 095,102 | 30m | Critical | [x] |
+| 108 | Deploy production Forge app | Backend | 105–107 | 30m | Critical | [x] |
+| 109 | Install production app on target test site | Both | 108 | 30m | Critical | [x] |
+| 110 | Verify production SQL schema and operations | Backend | 109 | 30m | Critical | [x] |
+| 111 | Enable external sharing and generate judge link | Both | 108 | 30–60m | Critical | [~] |
+| 112 | Test judge link in external browser profile | Both | 099,111 | 1h | Critical | [!] |
+| 113 | Record and export genuine video under five minutes | Frontend | 100 | 1h | Critical | [!] |
+| 114 | Publish video publicly and verify URL | Frontend | 113 | 30m | Critical | [!] |
+| 115 | Finalize Devpost description and bonus explanation | Both | 100,114 | 1h | High | [!] |
+| 116 | Complete Devpost fields and verify all URLs/details | Both | 111–115 | 1h | Critical | [!] |
+| 117 | Submit and verify submitted status | Team representative | 116 | 15m | Critical | [!] |
 
 ## 9.2 Critical path
 

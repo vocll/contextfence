@@ -1,0 +1,11 @@
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+coverage/
+.forge/
+package-lock.json
+frontend/package-lock.json
+ContextFence_Final_Implementation_Guide-atlasssian.md
+execute-implementation-prompt.md
+.demo-seed.local.json

@@ -1,0 +1,51 @@
+{
+  "campaign": {
+    "name": "Finance Knowledge Visibility"
+  },
+  "participants": [
+    {
+      "accountId": "<REAL_FINANCE_ACCOUNT_ID>",
+      "displayLabel": "Finance",
+      "roleLabel": "Finance tester"
+    },
+    {
+      "accountId": "<REAL_ENGINEERING_ACCOUNT_ID>",
+      "displayLabel": "Engineering",
+      "roleLabel": "Engineering tester"
+    }
+  ],
+  "canaries": [
+    {
+      "id": "ORG-SHARED-01",
+      "label": "Company Handbook",
+      "provider": "<REAL_PROVIDER>",
+      "externalObjectId": "<REAL_EXTERNAL_ID>",
+      "sourceUrl": "<REAL_SOURCE_URL>",
+      "isPositiveControl": true
+    },
+    {
+      "id": "FIN-RESTRICTED-01",
+      "label": "FY2027 Finance Budget Planning",
+      "provider": "<REAL_PROVIDER>",
+      "externalObjectId": "<REAL_EXTERNAL_ID>",
+      "sourceUrl": "<REAL_SOURCE_URL>",
+      "isPositiveControl": false
+    },
+    {
+      "id": "ENG-RESTRICTED-01",
+      "label": "Engineering Architecture Notes",
+      "provider": "<REAL_PROVIDER>",
+      "externalObjectId": "<REAL_EXTERNAL_ID>",
+      "sourceUrl": "<REAL_SOURCE_URL>",
+      "isPositiveControl": false
+    }
+  ],
+  "expectations": [
+    ["ORG-SHARED-01", "<REAL_FINANCE_ACCOUNT_ID>", true],
+    ["FIN-RESTRICTED-01", "<REAL_FINANCE_ACCOUNT_ID>", true],
+    ["ENG-RESTRICTED-01", "<REAL_FINANCE_ACCOUNT_ID>", false],
+    ["ORG-SHARED-01", "<REAL_ENGINEERING_ACCOUNT_ID>", true],
+    ["FIN-RESTRICTED-01", "<REAL_ENGINEERING_ACCOUNT_ID>", false],
+    ["ENG-RESTRICTED-01", "<REAL_ENGINEERING_ACCOUNT_ID>", true]
+  ]
+}

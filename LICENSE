@@ -1,0 +1,24 @@
+ContextFence Proprietary License & Rights Notice
+Copyright (c) 2026 ContextFence Team. All Rights Reserved.
+
+All original source code, documentation, UI design, and assets in this
+repository for ContextFence are proprietary to the ContextFence Team.
+No license is granted to copy, modify, redistribute, sublicense, or use
+this software outside hackathon evaluation and authorized team development
+without prior written permission from the copyright holders.
+
+-------------------------------------------------------------------------------
+Third-Party Dependencies & Assets Summary
+-------------------------------------------------------------------------------
+ContextFence relies on third-party packages declared in package.json and
+frontend/package.json, each governed by its own license terms:
+
+- Atlassian Forge SDK (@forge/api, @forge/resolver, @forge/sql, @forge/bridge):
+  Governed by Atlassian Developer Terms (LICENSE.txt in each package).
+- Fonts (@fontsource/dm-sans, @fontsource/manrope):
+  SIL Open Font License 1.1 (OFL-1.1).
+- Icons (lucide-react):
+  ISC License.
+- UI & Tooling Dependencies (react, react-dom, eslint, prettier, vitest, vite,
+  jsdom, @testing-library/*, etc.):
+  MIT License (plus Apache-2.0 for TypeScript).

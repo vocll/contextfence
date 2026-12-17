@@ -1,0 +1,38 @@
+{
+  "name": "contextfence",
+  "version": "0.1.0",
+  "private": true,
+  "description": "ContextFence — Test who can see what, and catch when it changes.",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "build:frontend": "npm --prefix frontend run build",
+    "check": "npm run format:check && npm run lint && npm run typecheck && npm test && npm run build:frontend",
+    "forge:lint": "forge lint",
+    "forge:deploy:staging": "forge deploy -e staging",
+    "forge:deploy:production": "forge deploy -e production"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.0",
+    "@forge/resolver": "^2.0.2",
+    "@forge/sql": "^4.0.12"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.5",
+    "@types/node": "^22.20.8",
+    "eslint": "^9.39.5",
+    "globals": "^17.15.0",
+    "prettier": "^3.10.2",
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.75.0",
+    "vitest": "^4.1.12"
+  }
+}

@@ -1,0 +1,74 @@
+:root {
+  /* Stage 5 "Quiet assurance" palette */
+  --color-primary: #214f46;
+  --color-primary-hover: #1a4038;
+  --color-primary-active: #14332d;
+  --color-primary-soft: #e7efec;
+
+  --color-secondary: #3c324a;
+  --color-secondary-soft: #eeecf2;
+
+  --color-accent: #a64b2a;
+  --color-accent-soft: #f7ebe6;
+
+  --color-text: #20272b;
+  --color-text-secondary: #37434a;
+  --color-muted: #59666d;
+  --color-subtle: #929da0;
+  --color-border: #d9deda;
+  --color-border-strong: #bcc4be;
+  --color-surface-muted: #eaede9;
+  --color-background: #f7f6f2;
+  --color-white: #ffffff;
+
+  --color-success: #176b4d;
+  --color-success-bg: #e8f3ee;
+  --color-success-border: #b6d7c8;
+
+  --color-warning: #805600;
+  --color-warning-bg: #fbf3df;
+  --color-warning-border: #e5cb8a;
+
+  --color-error: #b42318;
+  --color-error-bg: #fdedec;
+  --color-error-border: #eeb9b4;
+
+  --color-info: #315f86;
+  --color-info-bg: #eaf1f7;
+  --color-info-border: #b7cde0;
+
+  /* Typography */
+  --font-heading: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* 4px base spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* Radii & restrained elevation */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-pill: 999px;
+
+  --shadow-xs: 0 1px 2px rgba(32, 39, 43, 0.05);
+  --shadow-sm: 0 2px 6px rgba(32, 39, 43, 0.06);
+  --shadow-md: 0 8px 24px rgba(32, 39, 43, 0.1);
+
+  /* Layout metrics */
+  --sidebar-width: 240px;
+  --sidebar-tablet-width: 76px;
+  --header-height-desktop: 68px;
+  --header-height-mobile: 60px;
+
+  /* Motion (<300ms) */
+  --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-base: 220ms cubic-bezier(0.2, 0, 0, 1);
+}
